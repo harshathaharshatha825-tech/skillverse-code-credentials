@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SkillVerse architecture
+- Use TanStack routes with shared StudentProvider, Header and Footer at the root; this keeps sign-in consistent across learning, certificates and verification.
+- Lesson completion and assessment scoring use caller-authenticated database RPCs; never grant clients certificate insertion or trust a client-reported score.
+- Maintain seven language-specific CertificateArt layouts; render the same artwork at 1200px and 3× resolution into a landscape PDF to preserve visual identity.
+- Public verification is an ID-scoped RPC requiring student consent; never expose the certificate collection or account details to anonymous visitors.

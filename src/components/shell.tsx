@@ -1,0 +1,8 @@
+import { Link } from '@tanstack/react-router';
+import { Award, BookOpen, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Brand } from './certificate';
+import { useStudent } from './student';
+import { supabase } from '@/integrations/supabase/client';
+import { DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+export function Header(){const {user,openSignIn}=useStudent();return <header className="site-header"><div className="header-inner"><Link to="/" aria-label="SkillVerse home"><Brand/></Link><nav><Link to="/courses" activeProps={{className:'nav-active'}}><BookOpen size={16}/> My Learning</Link><Link to="/" activeProps={{className:'nav-active'}}><Award size={16}/> My Certificates</Link><Link to="/verify">Verify a Certificate <ArrowUpRight size={14}/></Link></nav>{user?<DropdownMenu><DropdownMenuTrigger className="profile-button"><span className="avatar">{(user.email??'S').slice(0,1).toUpperCase()}</span><span>My account</span><ChevronDown size={14}/></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem onClick={()=>supabase.auth.signOut()}>Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu>:<button className="profile-button" onClick={openSignIn}><span className="avatar">S</span><span>Start your journey</span><ChevronDown size={14}/></button>}</div></header>;}
+export function Footer(){return <footer className="site-footer"><Brand small/><p>Made for the milestones that matter.</p><span>© {new Date().getFullYear()} SkillVerse</span><Link to="/verify">Certificate verification <ArrowUpRight size={13}/></Link></footer>;}
